@@ -5,6 +5,7 @@ matplotlib.use('Agg')
 ############################################
 # hier weitere imports:
 ############################################
+import numpy as np
 
 
 ############################################
@@ -24,6 +25,10 @@ def main():
     dichten = np.array([probe[2] for probe in proben])
     durchschnitt = np.mean(dichten)
     print(f"Durchschnittliche Dichte: {durchschnitt}")
+
+    print("Sortierte Proben:")
+    for probe in proben:
+        print(probe)
 
     gesuchte_dichte = input("Bitte Dichte eingeben: ")
     print(f"Gesucht wurde: {gesuchte_dichte}")
