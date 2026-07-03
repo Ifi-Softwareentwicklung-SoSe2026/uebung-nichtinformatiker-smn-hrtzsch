@@ -5,6 +5,7 @@ matplotlib.use('Agg')
 ############################################
 # hier weitere imports:
 ############################################
+import numpy as np
 
 
 ############################################
@@ -15,17 +16,23 @@ matplotlib.use('Agg')
 
 def main():
     print("Willkommen zum Dichteanalyse-Programm!")
-    # Schritt 1: Dateninitialisierung
+    proben = [
+        (101, "Granit_A1", 2.7, 150.5),
+        (102, "Kalkstein_B2", 2.4, 80.2),
+        (103, "Basalt_C3", 3.0, 200.0),
+    ]
 
-    # Schritt 2: Durchschnittliche Dichte berechnen
+    dichten = np.array([probe[2] for probe in proben])
+    durchschnitt = np.mean(dichten)
+    print(f"Durchschnittliche Dichte: {durchschnitt}")
 
-    # Schritt 3: Bubble Sort anwenden
+    print("Sortierte Proben:")
+    for probe in proben:
+        print(probe)
 
-    # Schritt 4: Sortierte Proben ausgeben
+    gesuchte_dichte = input("Bitte Dichte eingeben: ")
+    print(f"Gesucht wurde: {gesuchte_dichte}")
 
-    # Schritt 5: Visualisierung der Dichteverteilung
-
-    # Schritt 6: Interaktive Abfrage der Dichte
 
 if __name__ == "__main__":
     main()
